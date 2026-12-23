@@ -1,0 +1,31 @@
+{
+  "name": "stellar-window-seat",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Explain when a Stellar claimable balance can be claimed.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --strictPort",
+    "test": "node --experimental-strip-types --test",
+    "test:browser": "node scripts/check-browser.mjs",
+    "check": "tsc --noEmit && npm test",
+    "build": "tsc --noEmit && vite build",
+    "verify:testnet": "node --experimental-strip-types scripts/verify-testnet.mjs"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "playwright": "1.66.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  },
+  "overrides": {
+    "axios": "1.23.0"
+  }
+}

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="See exactly when a Stellar claimable balance's time rule opens and closes.">
+  <title>Window Seat</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Window Seat</h1>
+      <p>See when a Stellar claimable balance can be claimed, and explain why.</p>
+    </header>
+
+    <section aria-labelledby="pick-title">
+      <h2 id="pick-title">Pick a rule</h2>
+      <label for="source">Source</label>
+      <select id="source">
+        <option value="example">Worked example (offline)</option>
+        <option value="project">This project's Testnet balances</option>
+        <option value="id">Any Testnet balance ID</option>
+      </select>
+      <div id="example-field">
+        <label for="example">Example</label>
+        <select id="example"></select>
+      </div>
+      <div id="project-field" hidden>
+        <label for="project">Balance</label>
+        <select id="project"></select>
+      </div>
+      <div id="id-field" hidden>
+        <label for="balance-id">Balance ID</label>
+        <input id="balance-id" autocomplete="off" spellcheck="false" placeholder="00000000…">
+        <button id="load" type="button">Load from Testnet</button>
+      </div>
+      <div id="claimant-field" hidden>
+        <label for="claimant">Claimant</label>
+        <select id="claimant"></select>
+      </div>
+      <p id="story" class="note"></p>
+      <p id="load-status" class="note" role="status"></p>
+
+      <form id="rule-form" novalidate>
+        <details>
+          <summary>Edit the rule (Horizon predicate JSON)</summary>
+          <label for="predicate">Predicate</label>
+          <textarea id="predicate" rows="12" spellcheck="false"></textarea>
+          <label for="created">Balance created (ledger close time, UTC)</label>
+          <input id="created" autocomplete="off" spellcheck="false">
+          <button type="submit">Explain this rule</button>
+        </details>
+      </form>
+    </section>
+
+    <p id="error" class="error" role="alert"></p>
+
+    <div id="results" hidden>
+      <section aria-labelledby="answer-title">
+        <h2 id="answer-title">Answer</h2>
+        <label for="at">Suppose the claim is in a ledger that closes at (UTC)</label>
+        <input id="at" autocomplete="off" spellcheck="false">
+        <div aria-live="polite">
+          <p id="verdict"></p>
+          <p id="next"></p>
+          <p id="availability" class="note"></p>
+        </div>
+        <ul id="warnings" class="warnings"></ul>
+        <div id="track" class="track" aria-hidden="true"></div>
+        <div class="scale" aria-hidden="true"><span id="track-start"></span><span id="track-end"></span></div>
+        <p class="note">Try an endpoint:</p>
+        <div id="jumps" class="jumps"></div>
+      </section>
+
+      <section aria-labelledby="stretch-title">
+        <h2 id="stretch-title">Windows and gaps</h2>
+        <div class="scroll">
+          <table>
+            <thead><tr><th scope="col">State</th><th scope="col">From (included)</th><th scope="col">Until (excluded)</th><th scope="col">Last second</th></tr></thead>
+            <tbody id="stretches"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="tree-title">
+        <h2 id="tree-title">Rule by rule</h2>
+        <ul id="tree" class="tree"></ul>
+      </section>
+    </div>
+
+    <footer class="note">
+      <p>An open time window means only that the predicate is true for that close time. It does not show that funds are available: the balance may already be claimed. Testnet data is read from Horizon; nothing is signed or sent.</p>
+    </footer>
+    <noscript><p>JavaScript is needed to use Window Seat.</p></noscript>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

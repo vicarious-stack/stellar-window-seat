@@ -1,0 +1,223 @@
+{
+  "network": "Stellar Testnet",
+  "account": "GC42D42J4I56SSJRHUISFZDPC3CLN3KIR7W55NB4CTI5X7GKDJYKIWPF",
+  "balances": [
+    {
+      "name": "Cooling-off period",
+      "story": "Nothing can be claimed until 15 January 2027.",
+      "predicate": {
+        "not": {
+          "abs_before": "2027-01-15T00:00:00Z"
+        }
+      },
+      "balanceId": "00000000eec82feb1c174ecd5227371beeee93ac2fadcd4396f27b384dbf816ec847f228",
+      "transactionHash": "e301ca685a1943386bf2cddfb0b85e7db4f8503b25ab1ed46c3ed2c10420ded0"
+    },
+    {
+      "name": "Window with a gap",
+      "story": "Claimable until 1 January 2027, closed for January, open again from 1 February.",
+      "predicate": {
+        "or": [
+          {
+            "abs_before": "2027-01-01T00:00:00Z"
+          },
+          {
+            "not": {
+              "abs_before": "2027-02-01T00:00:00Z"
+            }
+          }
+        ]
+      },
+      "balanceId": "00000000e336787b2f1d3bbe03f625783306e587144c3d9e1116660b0d220dd262e1da3f",
+      "transactionHash": "e301ca685a1943386bf2cddfb0b85e7db4f8503b25ab1ed46c3ed2c10420ded0"
+    },
+    {
+      "name": "First quarter only",
+      "story": "Opens 1 January 2027 and closes 1 April 2027.",
+      "predicate": {
+        "and": [
+          {
+            "not": {
+              "abs_before": "2027-01-01T00:00:00Z"
+            }
+          },
+          {
+            "abs_before": "2027-04-01T00:00:00Z"
+          }
+        ]
+      },
+      "balanceId": "0000000023557a1740a4e6d587fa0347b72bb9bfde6a3cdd398ea9630e39ce79730ec6a7",
+      "transactionHash": "e301ca685a1943386bf2cddfb0b85e7db4f8503b25ab1ed46c3ed2c10420ded0"
+    },
+    {
+      "name": "90-day deadline",
+      "story": "Claimable for 90 days after the balance was created.",
+      "predicate": {
+        "rel_before": "7776000"
+      },
+      "balanceId": "0000000045aeb36188d7312cbbd9bda06d005cbae5c1e4cd69506bd97f896b5d0981423a",
+      "transactionHash": "e301ca685a1943386bf2cddfb0b85e7db4f8503b25ab1ed46c3ed2c10420ded0"
+    },
+    {
+      "name": "First week, then from March",
+      "story": "Open from one day to seven days after creation, then again from 1 March 2027.",
+      "predicate": {
+        "or": [
+          {
+            "and": [
+              {
+                "not": {
+                  "rel_before": "86400"
+                }
+              },
+              {
+                "rel_before": "604800"
+              }
+            ]
+          },
+          {
+            "not": {
+              "abs_before": "2027-03-01T00:00:00Z"
+            }
+          }
+        ]
+      },
+      "balanceId": "00000000caf695ddf96a9952ecd9a5f588db17f597ea84b2bc795e8be4e96cc70acac20a",
+      "transactionHash": "e301ca685a1943386bf2cddfb0b85e7db4f8503b25ab1ed46c3ed2c10420ded0"
+    },
+    {
+      "name": "Window that never opened",
+      "story": "The deadline was already past when the balance was created.",
+      "predicate": {
+        "abs_before": "2026-12-01T00:00:00Z"
+      },
+      "balanceId": "000000005320adfc94865d28e3ee740043c4758f4e1129032a113377ce618a9449a3823e",
+      "transactionHash": "e301ca685a1943386bf2cddfb0b85e7db4f8503b25ab1ed46c3ed2c10420ded0"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Deadline at this very second is already closed",
+      "predicate": {
+        "rel_before": "0"
+      },
+      "outcome": "refused",
+      "transactionHash": "d0824b7f92a0b888f97614c6bf743f078c340181ab2ced55d78fcc8c9467de2c",
+      "balanceId": "00000000b9865c8aa573fafe288d4d00b68bf774f498ce18593e79e10857f60749b657bd"
+    },
+    {
+      "name": "Opening at this very second is already open",
+      "predicate": {
+        "not": {
+          "rel_before": "0"
+        }
+      },
+      "outcome": "claimed",
+      "transactionHash": "493c0ef3b511d3c11e6ada00bfde28c1bb046d19a023c7c22dd06186bc04c975",
+      "balanceId": "000000009f89f3d9ae4fb5f2e688526d6e4a15e3c903cdb6d67b7b03102a46076739885f"
+    },
+    {
+      "name": "One second before the deadline is open",
+      "predicate": {
+        "rel_before": "1"
+      },
+      "outcome": "claimed",
+      "transactionHash": "aa578026e210fec1b86d858b8c3b6318928932866230b1b5fb995df6f2c6fc8b",
+      "balanceId": "00000000f10f8d19a1db730eac19bcab8a8b0878018fe169d6ff40e6451b180c24bbf6a9"
+    },
+    {
+      "name": "One second before the opening is closed",
+      "predicate": {
+        "not": {
+          "rel_before": "1"
+        }
+      },
+      "outcome": "refused",
+      "transactionHash": "4afc8292a9e7dad5b49cfff5b05255cd5bdf82d56b8288049d8f4589619c8a58",
+      "balanceId": "00000000cd8e7a0743d2a674a20e1c1a1763bd90eef264b69e080b4e0b3846346a068f7d"
+    },
+    {
+      "name": "Opening and closing at the same second leaves nothing",
+      "predicate": {
+        "and": [
+          {
+            "not": {
+              "rel_before": "0"
+            }
+          },
+          {
+            "rel_before": "0"
+          }
+        ]
+      },
+      "outcome": "refused",
+      "transactionHash": "185cae4ad3096c73ee6aa92eada5121b3ec1e1273e0d724d311624d237f48ac3",
+      "balanceId": "0000000053b8e0d4e8a595b3e2b72293b2ce73ff5fec5baf3a791acc92962a5405bc6ae6"
+    },
+    {
+      "name": "Closing and reopening at the same second leaves no gap",
+      "predicate": {
+        "or": [
+          {
+            "rel_before": "0"
+          },
+          {
+            "not": {
+              "rel_before": "0"
+            }
+          }
+        ]
+      },
+      "outcome": "claimed",
+      "transactionHash": "8f8934560340bd8285279fd4d1d99d473d88abd21ccd11f997c712d91a0f80df",
+      "balanceId": "00000000fc8e3f67519a4d1c1e97ad3dce73c624fad6b6d80edb6723a615b34f69ac7be6"
+    },
+    {
+      "name": "Four levels of nesting at the endpoint",
+      "predicate": {
+        "and": [
+          {
+            "or": [
+              {
+                "not": {
+                  "rel_before": "0"
+                }
+              },
+              {
+                "rel_before": "0"
+              }
+            ]
+          },
+          {
+            "not": {
+              "rel_before": "0"
+            }
+          }
+        ]
+      },
+      "outcome": "claimed",
+      "transactionHash": "970b11516236944554697697d8ea97eb7039fa9cab6093e851f1be3d35b21ab8",
+      "balanceId": "00000000f7ae43e0616670d49c2890cff68e44d864ce9d540d84a7dce923d30a1d70e338"
+    },
+    {
+      "name": "Fixed deadline still ahead",
+      "predicate": {
+        "abs_before": "2027-01-01T00:00:00Z"
+      },
+      "outcome": "claimed",
+      "transactionHash": "548591e7c8a51d10d76f68f0f154227088eb1d07fc54f5f2f2e774f25e6d6416",
+      "balanceId": "00000000913b2ac4c465510f48acc4b0d0d78dcb892b9a0e9ad3d306bb2cf828a5c6141c"
+    },
+    {
+      "name": "Fixed opening still ahead",
+      "predicate": {
+        "not": {
+          "abs_before": "2027-01-01T00:00:00Z"
+        }
+      },
+      "outcome": "refused",
+      "transactionHash": "e313bb67f70de0065d79697481db9fd27c835c89230cd6a70701dde7a32dfadc",
+      "balanceId": "00000000adbfbdcd15a306a01539bf6966d318c5af1adf33bb05c52100b6c8cd776cd91c"
+    }
+  ]
+}

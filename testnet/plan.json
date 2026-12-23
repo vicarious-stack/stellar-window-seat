@@ -1,0 +1,101 @@
+{
+  "balances": [
+    {
+      "name": "Cooling-off period",
+      "story": "Nothing can be claimed until 15 January 2027.",
+      "predicate": { "not": { "abs_before": "2027-01-15T00:00:00Z" } }
+    },
+    {
+      "name": "Window with a gap",
+      "story": "Claimable until 1 January 2027, closed for January, open again from 1 February.",
+      "predicate": {
+        "or": [
+          { "abs_before": "2027-01-01T00:00:00Z" },
+          { "not": { "abs_before": "2027-02-01T00:00:00Z" } }
+        ]
+      }
+    },
+    {
+      "name": "First quarter only",
+      "story": "Opens 1 January 2027 and closes 1 April 2027.",
+      "predicate": {
+        "and": [
+          { "not": { "abs_before": "2027-01-01T00:00:00Z" } },
+          { "abs_before": "2027-04-01T00:00:00Z" }
+        ]
+      }
+    },
+    {
+      "name": "90-day deadline",
+      "story": "Claimable for 90 days after the balance was created.",
+      "predicate": { "rel_before": "7776000" }
+    },
+    {
+      "name": "First week, then from March",
+      "story": "Open from one day to seven days after creation, then again from 1 March 2027.",
+      "predicate": {
+        "or": [
+          { "and": [{ "not": { "rel_before": "86400" } }, { "rel_before": "604800" }] },
+          { "not": { "abs_before": "2027-03-01T00:00:00Z" } }
+        ]
+      }
+    },
+    {
+      "name": "Window that never opened",
+      "story": "The deadline was already past when the balance was created.",
+      "predicate": { "abs_before": "2026-12-01T00:00:00Z" }
+    }
+  ],
+  "checks": [
+    {
+      "name": "Deadline at this very second is already closed",
+      "predicate": { "rel_before": "0" },
+      "outcome": "refused"
+    },
+    {
+      "name": "Opening at this very second is already open",
+      "predicate": { "not": { "rel_before": "0" } },
+      "outcome": "claimed"
+    },
+    {
+      "name": "One second before the deadline is open",
+      "predicate": { "rel_before": "1" },
+      "outcome": "claimed"
+    },
+    {
+      "name": "One second before the opening is closed",
+      "predicate": { "not": { "rel_before": "1" } },
+      "outcome": "refused"
+    },
+    {
+      "name": "Opening and closing at the same second leaves nothing",
+      "predicate": { "and": [{ "not": { "rel_before": "0" } }, { "rel_before": "0" }] },
+      "outcome": "refused"
+    },
+    {
+      "name": "Closing and reopening at the same second leaves no gap",
+      "predicate": { "or": [{ "rel_before": "0" }, { "not": { "rel_before": "0" } }] },
+      "outcome": "claimed"
+    },
+    {
+      "name": "Four levels of nesting at the endpoint",
+      "predicate": {
+        "and": [
+          { "or": [{ "not": { "rel_before": "0" } }, { "rel_before": "0" }] },
+          { "not": { "rel_before": "0" } }
+        ]
+      },
+      "outcome": "claimed"
+    },
+    {
+      "name": "Fixed deadline still ahead",
+      "predicate": { "abs_before": "2027-01-01T00:00:00Z" },
+      "outcome": "claimed"
+    },
+    {
+      "name": "Fixed opening still ahead",
+      "predicate": { "not": { "abs_before": "2027-01-01T00:00:00Z" } },
+      "outcome": "refused"
+    }
+  ]
+}
