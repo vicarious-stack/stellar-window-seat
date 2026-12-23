@@ -8,5 +8,5 @@
 | Friendbot funding | Done. Transaction `4b2727ab706ab252da07a709ec94edde3f170339a83318d2fc809935c08050b3`. |
 | Testnet balances and boundary checks | Done. Hashes in [testnet/record.json](../../testnet/record.json). One further transaction was sent to confirm that the network rejects five nesting levels (`op_malformed`); it is not part of the record. |
 | Source license | Done. MIT. |
-| Make source public | Pending the final scan of this commit. |
+| Make source public | Done. History scan found only no-reply commit addresses; the repository had no issues, pull requests, releases or workflow runs. Anonymous API, raw README and clone succeeded. |
 | DoraHacks form and Submit | Not done. Held for the owner. |
