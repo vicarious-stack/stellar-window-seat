@@ -34,6 +34,8 @@ npm run dev
 
 ## Demo
 
+[Watch the demo video](https://github.com/vicarious-stack/stellar-window-seat/releases/tag/demo-walkthrough) (2:02, captioned MP4).
+
 1. The first worked example opens answered: **Time window closed**, opening 8 January. Select **at 2027-01-08T00:00:00Z** under "Try an endpoint", then **1 s before**.
 2. Under **Example**, choose **Two windows and a gap** or **Rules that never overlap** and read "Windows and gaps" and "Rule by rule".
 3. Set **Source** to **This project's Testnet balances**. These are read live from Testnet.

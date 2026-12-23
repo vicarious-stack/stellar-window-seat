@@ -14,7 +14,7 @@ Ready to paste. The entrant signs in, checks the team fields and presses Submit;
 | Transaction hash (claim accepted at the exact opening) | 493c0ef3b511d3c11e6ada00bfde28c1bb046d19a023c7c22dd06186bc04c975 |
 | Stack | Strict TypeScript, Vite, Horizon; Stellar JavaScript SDK 17.4.0 for the Testnet scripts |
 | License | MIT |
-| Demo video | None (optional under the event rules) |
+| Demo video | [Captioned demo video](https://github.com/vicarious-stack/stellar-window-seat/releases/tag/demo-walkthrough) |
 | Team | Fill from the entrant's profile |
 
 ## Description (paste below)
